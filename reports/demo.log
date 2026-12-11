@@ -1,0 +1,278 @@
+=== 0. data: free users user1, user2; background cohort user3, user4 (weights/cohort.npz) ===
+  pw1 = F8J2W7
+  pw2 = M2H9
+  pw3 = R4T5
+
+=== scenario A: only user1 registers ===
+--- enrollment (sessions 1-3)
+    [enroll] user=user1-pw1  password length=6
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s1.csv: 167 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s2.csv: 191 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s3.csv: 185 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 40 = background cohort 10 (2 users) + registered users 0 (no other account has this password) + synthesized 30
+      enrollment password similarity to template: 0.681, 0.870, 0.958
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/A/user1-pw1.npz
+    [enroll] user=user1-pw2  password length=4
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s1.csv: 130 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s2.csv: 125 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s3.csv: 118 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 40 = background cohort 10 (2 users) + registered users 0 (no other account has this password) + synthesized 30
+      enrollment password similarity to template: 0.999, 0.999, 0.998
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/A/user1-pw2.npz
+    [enroll] user=user1-pw3  password length=4
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s1.csv: 97 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s2.csv: 133 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s3.csv: 130 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 40 = background cohort 10 (2 users) + registered users 0 (no other account has this password) + synthesized 30
+      enrollment password similarity to template: 0.835, 0.934, 0.961
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/A/user1-pw3.npz
+--- verification
+    [verify] user=user1-pw1
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s4.csv: 199 points
+      password score  s_c = 0.9339   floor tau_pwd = 0.5810   pass
+      behavior score  s_b = 0.9302   floor tau_b   = 0.7907   pass   (neural 0.865 -> F 0.86; SVM 0.224 -> F 1.00)
+      fused score     S_f = 1.0401   tau_f         = -inf   pass   (w_c = 0.50)
+    RESULT: ACCEPT
+    [verify] user=user1-pw1
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s5.csv: 192 points
+      password score  s_c = 0.8516   floor tau_pwd = 0.5810   pass
+      behavior score  s_b = 0.9535   floor tau_b   = 0.7907   pass   (neural 0.894 -> F 0.91; SVM 0.645 -> F 1.00)
+      fused score     S_f = 1.0016   tau_f         = -inf   pass   (w_c = 0.50)
+    RESULT: ACCEPT
+    user2 F8J2W7 s1 (not registered) -> user1-pw1  expected REJECT REJECT   s_c=0.547 s_b=0.349 S_f=-0.698   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s1.csv
+    user2 F8J2W7 s2 (not registered) -> user1-pw1  expected REJECT REJECT   s_c=0.693 s_b=0.198 S_f=-0.877   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s2.csv
+    user2 F8J2W7 s3 (not registered) -> user1-pw1  expected REJECT REJECT   s_c=0.742 s_b=0.151 S_f=-0.929   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s3.csv
+    user2 F8J2W7 s4 (not registered) -> user1-pw1  expected REJECT REJECT   s_c=0.732 s_b=0.105 S_f=-1.044   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s4.csv
+    user2 F8J2W7 s5 (not registered) -> user1-pw1  expected REJECT REJECT   s_c=0.775 s_b=0.151 S_f=-0.892   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s5.csv
+    user1 M2H9 s4 (wrong pw)     -> user1-pw1  expected REJECT REJECT   s_c=0.047 s_b=0.326 S_f=-1.302   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s4.csv
+    user1 M2H9 s5 (wrong pw)     -> user1-pw1  expected REJECT REJECT   s_c=0.052 s_b=0.674 S_f=-0.511   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s5.csv
+    user1 R4T5 s4 (wrong pw)     -> user1-pw1  expected REJECT REJECT   s_c=0.250 s_b=0.535 S_f=-0.607   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s4.csv
+    user1 R4T5 s5 (wrong pw)     -> user1-pw1  expected REJECT REJECT   s_c=0.244 s_b=0.093 S_f=-1.609   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s5.csv
+    [verify] user=user1-pw2
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s4.csv: 116 points
+      password score  s_c = 0.9985   floor tau_pwd = 0.5810   pass
+      behavior score  s_b = 0.9651   floor tau_b   = 0.7907   pass   (neural 0.819 -> F 0.93; SVM 0.788 -> F 1.00)
+      fused score     S_f = 1.1901   tau_f         = -inf   pass   (w_c = 0.50)
+    RESULT: ACCEPT
+    [verify] user=user1-pw2
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s5.csv: 116 points
+      password score  s_c = 0.9977   floor tau_pwd = 0.5810   pass
+      behavior score  s_b = 0.9767   floor tau_b   = 0.7907   pass   (neural 0.984 -> F 0.98; SVM 0.723 -> F 0.98)
+      fused score     S_f = 1.2155   tau_f         = -inf   pass   (w_c = 0.50)
+    RESULT: ACCEPT
+    user2 M2H9 s1 (not registered) -> user1-pw2  expected REJECT REJECT   s_c=0.921 s_b=0.116 S_f=-0.809   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s1.csv
+    user2 M2H9 s2 (not registered) -> user1-pw2  expected REJECT REJECT   s_c=0.969 s_b=0.535 S_f=+0.187   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s2.csv
+    user2 M2H9 s3 (not registered) -> user1-pw2  expected REJECT REJECT   s_c=0.440 s_b=0.163 S_f=-1.235   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s3.csv
+    user2 M2H9 s4 (not registered) -> user1-pw2  expected REJECT REJECT   s_c=0.988 s_b=0.500 S_f=+0.131   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s4.csv
+    user2 M2H9 s5 (not registered) -> user1-pw2  expected REJECT REJECT   s_c=0.990 s_b=0.500 S_f=+0.132   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s5.csv
+    user1 F8J2W7 s4 (wrong pw)   -> user1-pw2  expected REJECT REJECT   s_c=0.006 s_b=0.872 S_f=-0.116   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s4.csv
+    user1 F8J2W7 s5 (wrong pw)   -> user1-pw2  expected REJECT REJECT   s_c=0.173 s_b=0.535 S_f=-0.692   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s5.csv
+    user1 R4T5 s4 (wrong pw)     -> user1-pw2  expected REJECT REJECT   s_c=0.000 s_b=0.814 S_f=-0.253   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s4.csv
+    user1 R4T5 s5 (wrong pw)     -> user1-pw2  expected REJECT REJECT   s_c=-0.033 s_b=0.674 S_f=-0.604   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s5.csv
+    [verify] user=user1-pw3
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s4.csv: 135 points
+      password score  s_c = 0.9370   floor tau_pwd = 0.5810   pass
+      behavior score  s_b = 0.9186   floor tau_b   = 0.7907   pass   (neural 0.656 -> F 0.88; SVM 0.145 -> F 0.95)
+      fused score     S_f = 1.0174   tau_f         = -inf   pass   (w_c = 0.50)
+    RESULT: ACCEPT
+    [verify] user=user1-pw3
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s5.csv: 146 points
+      password score  s_c = 0.8396   floor tau_pwd = 0.5810   pass
+      behavior score  s_b = 0.7907   floor tau_b   = 0.7907   pass   (neural 0.430 -> F 0.65; SVM -0.196 -> F 0.93)
+      fused score     S_f = 0.6214   tau_f         = -inf   pass   (w_c = 0.50)
+    RESULT: ACCEPT
+    user2 R4T5 s1 (not registered) -> user1-pw3  expected REJECT REJECT   s_c=0.026 s_b=0.349 S_f=-1.274   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s1.csv
+    user2 R4T5 s2 (not registered) -> user1-pw3  expected REJECT REJECT   s_c=0.381 s_b=0.640 S_f=-0.226   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s2.csv
+    user2 R4T5 s3 (not registered) -> user1-pw3  expected REJECT REJECT   s_c=0.456 s_b=0.674 S_f=-0.064   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s3.csv
+    user2 R4T5 s4 (not registered) -> user1-pw3  expected REJECT REJECT   s_c=0.413 s_b=0.698 S_f=-0.060   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s4.csv
+    user2 R4T5 s5 (not registered) -> user1-pw3  expected REJECT REJECT   s_c=0.186 s_b=0.651 S_f=-0.416   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s5.csv
+    user1 F8J2W7 s4 (wrong pw)   -> user1-pw3  expected REJECT REJECT   s_c=0.025 s_b=0.907 S_f=-0.016   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s4.csv
+    user1 F8J2W7 s5 (wrong pw)   -> user1-pw3  expected REJECT REJECT   s_c=0.020 s_b=0.779 S_f=-0.310   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s5.csv
+    user1 M2H9 s4 (wrong pw)     -> user1-pw3  expected REJECT REJECT   s_c=-0.083 s_b=0.965 S_f=-0.004   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s4.csv
+    user1 M2H9 s5 (wrong pw)     -> user1-pw3  expected REJECT REJECT   s_c=-0.052 s_b=0.965 S_f=+0.029   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s5.csv
+
+=== scenario B: only user2 registers ===
+--- enrollment (sessions 1-3)
+    [enroll] user=user2-pw1  password length=6
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s1.csv: 302 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s2.csv: 302 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s3.csv: 301 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 40 = background cohort 10 (2 users) + registered users 0 (no other account has this password) + synthesized 30
+      enrollment password similarity to template: 0.528, 0.902, 0.883
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/B/user2-pw1.npz
+    [enroll] user=user2-pw2  password length=4
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s1.csv: 301 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s2.csv: 302 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s3.csv: 303 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 40 = background cohort 10 (2 users) + registered users 0 (no other account has this password) + synthesized 30
+      enrollment password similarity to template: 0.978, 0.932, 0.837
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/B/user2-pw2.npz
+    [enroll] user=user2-pw3  password length=4
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s1.csv: 303 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s2.csv: 300 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s3.csv: 301 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 40 = background cohort 10 (2 users) + registered users 0 (no other account has this password) + synthesized 30
+      enrollment password similarity to template: 0.798, 0.955, 0.882
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/B/user2-pw3.npz
+--- verification
+    user2 F8J2W7 s4 (genuine)    -> user2-pw1  expected ACCEPT ACCEPT   s_c=0.812 s_b=0.965 S_f=+0.984   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s4.csv
+    user2 F8J2W7 s5 (genuine)    -> user2-pw1  expected ACCEPT ACCEPT   s_c=0.890 s_b=0.965 S_f=+1.070   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s5.csv
+    user1 F8J2W7 s1 (not registered) -> user2-pw1  expected REJECT REJECT   s_c=0.375 s_b=0.547 S_f=-0.443   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s1.csv
+    user1 F8J2W7 s2 (not registered) -> user2-pw1  expected REJECT REJECT   s_c=0.861 s_b=0.651 S_f=+0.331   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s2.csv
+    user1 F8J2W7 s3 (not registered) -> user2-pw1  expected REJECT REJECT   s_c=0.915 s_b=0.628 S_f=+0.337   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s3.csv
+    user1 F8J2W7 s4 (not registered) -> user2-pw1  expected REJECT REJECT   s_c=0.823 s_b=0.779 S_f=+0.577   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s4.csv
+    user1 F8J2W7 s5 (not registered) -> user2-pw1  expected REJECT REJECT   s_c=0.703 s_b=0.616 S_f=+0.078   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s5.csv
+    user2 M2H9 s4 (wrong pw)     -> user2-pw1  expected REJECT REJECT   s_c=-0.047 s_b=0.837 S_f=-0.253   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s4.csv
+    user2 M2H9 s5 (wrong pw)     -> user2-pw1  expected REJECT REJECT   s_c=-0.061 s_b=0.849 S_f=-0.243   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s5.csv
+    user2 R4T5 s4 (wrong pw)     -> user2-pw1  expected REJECT REJECT   s_c=-0.128 s_b=0.895 S_f=-0.211   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s4.csv
+    user2 R4T5 s5 (wrong pw)     -> user2-pw1  expected REJECT REJECT   s_c=-0.166 s_b=0.860 S_f=-0.332   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s5.csv
+    user2 M2H9 s4 (genuine)      -> user2-pw2  expected ACCEPT ACCEPT   s_c=0.906 s_b=0.977 S_f=+1.114   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s4.csv
+    user2 M2H9 s5 (genuine)      -> user2-pw2  expected ACCEPT ACCEPT   s_c=0.903 s_b=1.000 S_f=+1.163   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s5.csv
+    user1 M2H9 s1 (not registered) -> user2-pw2  expected REJECT REJECT   s_c=0.842 s_b=0.640 S_f=+0.283   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s1.csv
+    user1 M2H9 s2 (not registered) -> user2-pw2  expected REJECT REJECT   s_c=0.842 s_b=0.349 S_f=-0.372   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s2.csv
+    user1 M2H9 s3 (not registered) -> user2-pw2  expected REJECT REJECT   s_c=0.856 s_b=0.326 S_f=-0.409   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s3.csv
+    user1 M2H9 s4 (not registered) -> user2-pw2  expected REJECT REJECT   s_c=0.842 s_b=0.512 S_f=-0.005   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s4.csv
+    user1 M2H9 s5 (not registered) -> user2-pw2  expected REJECT REJECT   s_c=0.842 s_b=0.430 S_f=-0.189   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s5.csv
+    user2 F8J2W7 s4 (wrong pw)   -> user2-pw2  expected REJECT REJECT   s_c=-0.086 s_b=0.721 S_f=-0.558   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s4.csv
+    user2 F8J2W7 s5 (wrong pw)   -> user2-pw2  expected REJECT REJECT   s_c=-0.175 s_b=0.767 S_f=-0.552   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s5.csv
+    user2 R4T5 s4 (wrong pw)     -> user2-pw2  expected REJECT REJECT   s_c=0.352 s_b=0.895 S_f=+0.319   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s4.csv
+    user2 R4T5 s5 (wrong pw)     -> user2-pw2  expected REJECT REJECT   s_c=0.191 s_b=0.837 S_f=+0.009   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s5.csv
+    user2 R4T5 s4 (genuine)      -> user2-pw3  expected ACCEPT ACCEPT   s_c=0.853 s_b=0.988 S_f=+1.081   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s4.csv
+    user2 R4T5 s5 (genuine)      -> user2-pw3  expected ACCEPT ACCEPT   s_c=0.581 s_b=1.000 S_f=+0.808   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s5.csv
+    user1 R4T5 s1 (not registered) -> user2-pw3  expected REJECT REJECT   s_c=0.566 s_b=0.686 S_f=+0.083   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s1.csv
+    user1 R4T5 s2 (not registered) -> user2-pw3  expected REJECT REJECT   s_c=0.038 s_b=0.767 S_f=-0.316   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s2.csv
+    user1 R4T5 s3 (not registered) -> user2-pw3  expected REJECT REJECT   s_c=0.289 s_b=0.628 S_f=-0.353   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s3.csv
+    user1 R4T5 s4 (not registered) -> user2-pw3  expected REJECT REJECT   s_c=0.188 s_b=0.733 S_f=-0.229   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s4.csv
+    user1 R4T5 s5 (not registered) -> user2-pw3  expected REJECT REJECT   s_c=-0.101 s_b=0.733 S_f=-0.549   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s5.csv
+    user2 F8J2W7 s4 (wrong pw)   -> user2-pw3  expected REJECT REJECT   s_c=-0.026 s_b=0.756 S_f=-0.413   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s4.csv
+    user2 F8J2W7 s5 (wrong pw)   -> user2-pw3  expected REJECT REJECT   s_c=-0.154 s_b=0.756 S_f=-0.554   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s5.csv
+    user2 M2H9 s4 (wrong pw)     -> user2-pw3  expected REJECT REJECT   s_c=0.474 s_b=0.884 S_f=+0.427   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s4.csv
+    user2 M2H9 s5 (wrong pw)     -> user2-pw3  expected REJECT REJECT   s_c=0.469 s_b=0.942 S_f=+0.553   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s5.csv
+
+=== scenario C: both register (user1 first, then user2) ===
+--- enrollment (sessions 1-3)
+    [enroll] user=user1-pw1  password length=6
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s1.csv: 167 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s2.csv: 191 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s3.csv: 185 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 40 = background cohort 10 (2 users) + registered users 0 (no other account has this password) + synthesized 30
+      enrollment password similarity to template: 0.681, 0.870, 0.958
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/C/user1-pw1.npz
+    [enroll] user=user2-pw1  password length=6
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s1.csv: 302 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s2.csv: 302 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s3.csv: 301 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 43 = background cohort 10 (2 users) + registered users 3 (user1-pw1) + synthesized 30
+      enrollment password similarity to template: 0.528, 0.902, 0.883
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/C/user2-pw1.npz
+    [enroll] user=user1-pw2  password length=4
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s1.csv: 130 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s2.csv: 125 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s3.csv: 118 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 40 = background cohort 10 (2 users) + registered users 0 (no other account has this password) + synthesized 30
+      enrollment password similarity to template: 0.999, 0.999, 0.998
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/C/user1-pw2.npz
+    [enroll] user=user2-pw2  password length=4
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s1.csv: 301 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s2.csv: 302 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s3.csv: 303 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 43 = background cohort 10 (2 users) + registered users 3 (user1-pw2) + synthesized 30
+      enrollment password similarity to template: 0.978, 0.932, 0.837
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/C/user2-pw2.npz
+    [enroll] user=user1-pw3  password length=4
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s1.csv: 97 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s2.csv: 133 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s3.csv: 130 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 40 = background cohort 10 (2 users) + registered users 0 (no other account has this password) + synthesized 30
+      enrollment password similarity to template: 0.835, 0.934, 0.961
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/C/user1-pw3.npz
+    [enroll] user=user2-pw3  password length=4
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s1.csv: 303 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s2.csv: 300 points
+      /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s3.csv: 301 points
+      password template, behavior prototype, DTW template, account SVM (Sec. 6.1-6.3)
+      negatives: 43 = background cohort 10 (2 users) + registered users 3 (user1-pw3) + synthesized 30
+      enrollment password similarity to template: 0.798, 0.955, 0.882
+      profile written: /scr/zhouyu/EVK4/eventsign_trajectory/demo_profiles/C/user2-pw3.npz
+--- verification
+    user1 F8J2W7 s4 (genuine)    -> user1-pw1  expected ACCEPT ACCEPT   s_c=0.934 s_b=0.930 S_f=+1.040   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s4.csv
+    user1 F8J2W7 s5 (genuine)    -> user1-pw1  expected ACCEPT ACCEPT   s_c=0.852 s_b=0.953 S_f=+1.002   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s5.csv
+    user2 F8J2W7 s4 (registered) -> user1-pw1  expected REJECT REJECT   s_c=0.732 s_b=0.105 S_f=-1.044   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s4.csv
+    user2 F8J2W7 s5 (registered) -> user1-pw1  expected REJECT REJECT   s_c=0.775 s_b=0.151 S_f=-0.892   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s5.csv
+    user1 M2H9 s4 (wrong pw)     -> user1-pw1  expected REJECT REJECT   s_c=0.047 s_b=0.326 S_f=-1.302   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s4.csv
+    user1 M2H9 s5 (wrong pw)     -> user1-pw1  expected REJECT REJECT   s_c=0.052 s_b=0.674 S_f=-0.511   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s5.csv
+    user1 R4T5 s4 (wrong pw)     -> user1-pw1  expected REJECT REJECT   s_c=0.250 s_b=0.535 S_f=-0.607   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s4.csv
+    user1 R4T5 s5 (wrong pw)     -> user1-pw1  expected REJECT REJECT   s_c=0.244 s_b=0.093 S_f=-1.609   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s5.csv
+    user2 F8J2W7 s4 (genuine)    -> user2-pw1  expected ACCEPT ACCEPT   s_c=0.812 s_b=0.967 S_f=+0.989   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s4.csv
+    user2 F8J2W7 s5 (genuine)    -> user2-pw1  expected ACCEPT ACCEPT   s_c=0.890 s_b=0.967 S_f=+1.075   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s5.csv
+    user1 F8J2W7 s4 (registered) -> user2-pw1  expected REJECT REJECT   s_c=0.823 s_b=0.750 S_f=+0.511   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s4.csv
+    user1 F8J2W7 s5 (registered) -> user2-pw1  expected REJECT REJECT   s_c=0.703 s_b=0.587 S_f=+0.011   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s5.csv
+    user2 M2H9 s4 (wrong pw)     -> user2-pw1  expected REJECT REJECT   s_c=-0.047 s_b=0.837 S_f=-0.254   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s4.csv
+    user2 M2H9 s5 (wrong pw)     -> user2-pw1  expected REJECT REJECT   s_c=-0.061 s_b=0.848 S_f=-0.245   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s5.csv
+    user2 R4T5 s4 (wrong pw)     -> user2-pw1  expected REJECT REJECT   s_c=-0.128 s_b=0.880 S_f=-0.245   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s4.csv
+    user2 R4T5 s5 (wrong pw)     -> user2-pw1  expected REJECT REJECT   s_c=-0.166 s_b=0.870 S_f=-0.311   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s5.csv
+    user1 M2H9 s4 (genuine)      -> user1-pw2  expected ACCEPT ACCEPT   s_c=0.998 s_b=0.965 S_f=+1.190   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s4.csv
+    user1 M2H9 s5 (genuine)      -> user1-pw2  expected ACCEPT ACCEPT   s_c=0.998 s_b=0.977 S_f=+1.215   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s5.csv
+    user2 M2H9 s4 (registered)   -> user1-pw2  expected REJECT REJECT   s_c=0.988 s_b=0.500 S_f=+0.131   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s4.csv
+    user2 M2H9 s5 (registered)   -> user1-pw2  expected REJECT REJECT   s_c=0.990 s_b=0.500 S_f=+0.132   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s5.csv
+    user1 F8J2W7 s4 (wrong pw)   -> user1-pw2  expected REJECT REJECT   s_c=0.006 s_b=0.872 S_f=-0.116   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s4.csv
+    user1 F8J2W7 s5 (wrong pw)   -> user1-pw2  expected REJECT REJECT   s_c=0.173 s_b=0.535 S_f=-0.692   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s5.csv
+    user1 R4T5 s4 (wrong pw)     -> user1-pw2  expected REJECT REJECT   s_c=0.000 s_b=0.814 S_f=-0.253   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s4.csv
+    user1 R4T5 s5 (wrong pw)     -> user1-pw2  expected REJECT REJECT   s_c=-0.033 s_b=0.674 S_f=-0.604   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s5.csv
+    user2 M2H9 s4 (genuine)      -> user2-pw2  expected ACCEPT ACCEPT   s_c=0.906 s_b=0.978 S_f=+1.117   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s4.csv
+    user2 M2H9 s5 (genuine)      -> user2-pw2  expected ACCEPT ACCEPT   s_c=0.903 s_b=1.000 S_f=+1.163   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s5.csv
+    user1 M2H9 s4 (registered)   -> user2-pw2  expected REJECT REJECT   s_c=0.842 s_b=0.511 S_f=-0.006   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s4.csv
+    user1 M2H9 s5 (registered)   -> user2-pw2  expected REJECT REJECT   s_c=0.842 s_b=0.457 S_f=-0.129   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s5.csv
+    user2 F8J2W7 s4 (wrong pw)   -> user2-pw2  expected REJECT REJECT   s_c=-0.086 s_b=0.739 S_f=-0.517   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s4.csv
+    user2 F8J2W7 s5 (wrong pw)   -> user2-pw2  expected REJECT REJECT   s_c=-0.175 s_b=0.783 S_f=-0.517   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s5.csv
+    user2 R4T5 s4 (wrong pw)     -> user2-pw2  expected REJECT REJECT   s_c=0.352 s_b=0.902 S_f=+0.334   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s4.csv
+    user2 R4T5 s5 (wrong pw)     -> user2-pw2  expected REJECT REJECT   s_c=0.191 s_b=0.848 S_f=+0.033   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s5.csv
+    user1 R4T5 s4 (genuine)      -> user1-pw3  expected ACCEPT ACCEPT   s_c=0.937 s_b=0.919 S_f=+1.017   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s4.csv
+    user1 R4T5 s5 (genuine)      -> user1-pw3  expected ACCEPT ACCEPT   s_c=0.840 s_b=0.791 S_f=+0.621   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s5.csv
+    user2 R4T5 s4 (registered)   -> user1-pw3  expected REJECT REJECT   s_c=0.413 s_b=0.698 S_f=-0.060   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s4.csv
+    user2 R4T5 s5 (registered)   -> user1-pw3  expected REJECT REJECT   s_c=0.186 s_b=0.651 S_f=-0.416   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s5.csv
+    user1 F8J2W7 s4 (wrong pw)   -> user1-pw3  expected REJECT REJECT   s_c=0.025 s_b=0.907 S_f=-0.016   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s4.csv
+    user1 F8J2W7 s5 (wrong pw)   -> user1-pw3  expected REJECT REJECT   s_c=0.020 s_b=0.779 S_f=-0.310   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/F8J2W7/s5.csv
+    user1 M2H9 s4 (wrong pw)     -> user1-pw3  expected REJECT REJECT   s_c=-0.083 s_b=0.965 S_f=-0.004   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s4.csv
+    user1 M2H9 s5 (wrong pw)     -> user1-pw3  expected REJECT REJECT   s_c=-0.052 s_b=0.965 S_f=+0.029   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/M2H9/s5.csv
+    user2 R4T5 s4 (genuine)      -> user2-pw3  expected ACCEPT ACCEPT   s_c=0.853 s_b=0.989 S_f=+1.083   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s4.csv
+    user2 R4T5 s5 (genuine)      -> user2-pw3  expected ACCEPT ACCEPT   s_c=0.581 s_b=1.000 S_f=+0.808   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/R4T5/s5.csv
+    user1 R4T5 s4 (registered)   -> user2-pw3  expected REJECT REJECT   s_c=0.188 s_b=0.728 S_f=-0.239   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s4.csv
+    user1 R4T5 s5 (registered)   -> user2-pw3  expected REJECT REJECT   s_c=-0.101 s_b=0.739 S_f=-0.534   /scr/zhouyu/EVK4/eventsign_trajectory/data/user1/R4T5/s5.csv
+    user2 F8J2W7 s4 (wrong pw)   -> user2-pw3  expected REJECT REJECT   s_c=-0.026 s_b=0.750 S_f=-0.427   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s4.csv
+    user2 F8J2W7 s5 (wrong pw)   -> user2-pw3  expected REJECT REJECT   s_c=-0.154 s_b=0.750 S_f=-0.567   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/F8J2W7/s5.csv
+    user2 M2H9 s4 (wrong pw)     -> user2-pw3  expected REJECT REJECT   s_c=0.474 s_b=0.880 S_f=+0.420   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s4.csv
+    user2 M2H9 s5 (wrong pw)     -> user2-pw3  expected REJECT REJECT   s_c=0.469 s_b=0.946 S_f=+0.562   /scr/zhouyu/EVK4/eventsign_trajectory/data/user2/M2H9/s5.csv
+
+=== summary: accepted / attempts ===
+  scenario  account      genuine   other-user   wrong-password
+  A         user1-pw1        2/2          0/5              0/4
+  A         user1-pw2        2/2          0/5              0/4
+  A         user1-pw3        2/2          0/5              0/4
+            (all)            6/6         0/15             0/12
+  B         user2-pw1        2/2          0/5              0/4
+  B         user2-pw2        2/2          0/5              0/4
+  B         user2-pw3        2/2          0/5              0/4
+            (all)            6/6         0/15             0/12
+  C         user1-pw1        2/2          0/2              0/4
+  C         user2-pw1        2/2          0/2              0/4
+  C         user1-pw2        2/2          0/2              0/4
+  C         user2-pw2        2/2          0/2              0/4
+  C         user1-pw3        2/2          0/2              0/4
+  C         user2-pw3        2/2          0/2              0/4
+            (all)          12/12         0/12             0/24
+
+  genuine accepted (TAR):          24 / 24
+  impostor attempts accepted:      0 / 90
+  decisions as expected:           114 / 114

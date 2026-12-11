@@ -1,0 +1,109 @@
+{
+ "standardization": {
+  "password": {
+   "mean": 0.4126899606237671,
+   "std": 0.4526598960212498
+  },
+  "behavior": {
+   "mean": 0.7242248062015504,
+   "std": 0.221787572194334
+  }
+ },
+ "tau_pwd": 0.5809873709082487,
+ "tau_b": 0.7906976744186047,
+ "w_c": 0.5,
+ "tau_f": -Infinity,
+ "grid": [
+  {
+   "w_c": 0.0,
+   "tau_f": -Infinity,
+   "genuine_acceptance": 1.0,
+   "type_IIb_success": 0.016666666666666666
+  },
+  {
+   "w_c": 0.1,
+   "tau_f": -Infinity,
+   "genuine_acceptance": 1.0,
+   "type_IIb_success": 0.016666666666666666
+  },
+  {
+   "w_c": 0.2,
+   "tau_f": -Infinity,
+   "genuine_acceptance": 1.0,
+   "type_IIb_success": 0.016666666666666666
+  },
+  {
+   "w_c": 0.3,
+   "tau_f": -Infinity,
+   "genuine_acceptance": 1.0,
+   "type_IIb_success": 0.016666666666666666
+  },
+  {
+   "w_c": 0.4,
+   "tau_f": -Infinity,
+   "genuine_acceptance": 1.0,
+   "type_IIb_success": 0.016666666666666666
+  },
+  {
+   "w_c": 0.5,
+   "tau_f": -Infinity,
+   "genuine_acceptance": 1.0,
+   "type_IIb_success": 0.016666666666666666
+  },
+  {
+   "w_c": 0.6,
+   "tau_f": -Infinity,
+   "genuine_acceptance": 1.0,
+   "type_IIb_success": 0.016666666666666666
+  },
+  {
+   "w_c": 0.7,
+   "tau_f": -Infinity,
+   "genuine_acceptance": 1.0,
+   "type_IIb_success": 0.016666666666666666
+  },
+  {
+   "w_c": 0.8,
+   "tau_f": -Infinity,
+   "genuine_acceptance": 1.0,
+   "type_IIb_success": 0.016666666666666666
+  },
+  {
+   "w_c": 0.9,
+   "tau_f": -Infinity,
+   "genuine_acceptance": 1.0,
+   "type_IIb_success": 0.016666666666666666
+  },
+  {
+   "w_c": 1.0,
+   "tau_f": -Infinity,
+   "genuine_acceptance": 1.0,
+   "type_IIb_success": 0.016666666666666666
+  }
+ ],
+ "data": "dual-camera RGB trajectories",
+ "free_users": [
+  "user1",
+  "user2"
+ ],
+ "background_cohort": [
+  "user3",
+  "user4"
+ ],
+ "negatives": "background cohort + other registered users + synthesized training writers",
+ "password_weights": "password_encoder.pth",
+ "behavior_weights": "behavior_encoder.pth",
+ "calibration_passwords": [
+  "A7K3",
+  "C3N9X4",
+  "F8J2W7",
+  "M2H9",
+  "R4T5",
+  "U6E2Y8"
+ ],
+ "calibration_setting": "single",
+ "floor_quantile": 0.01,
+ "alpha": 0.05,
+ "created": "2026-12-10T23:24:46",
+ "rule": "accept iff s_c >= tau_pwd and s_b >= tau_b and w_c*z(s_c) + (1-w_c)*z(s_b) >= tau_f"
+}

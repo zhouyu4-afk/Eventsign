@@ -1,0 +1,5 @@
+# Versions the pipeline was built and checked with (Python 3.11; CPU or GPU).
+# A C compiler (gcc) is needed once: eventsign/csrc/dtw.c is compiled on first use.
+torch==2.7.1
+numpy==1.26.4
+scikit-learn==1.2.2

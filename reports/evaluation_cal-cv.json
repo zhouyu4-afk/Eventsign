@@ -1,0 +1,531 @@
+{
+ "data": "dual-camera RGB trajectories",
+ "free_users": [
+  "user1",
+  "user2"
+ ],
+ "background_cohort": [
+  "user3",
+  "user4"
+ ],
+ "negatives": "background cohort + other registered users + synthesized training writers",
+ "password_weights": "password_encoder.pth",
+ "behavior_weights": "behavior_encoder.pth",
+ "splits": 20,
+ "single": {
+  "genuine": {
+   "accepted": 202,
+   "requests": 240,
+   "rate": 0.8417
+  },
+  "same_user_wrong_password": {
+   "accepted": 6,
+   "requests": 1200,
+   "rate": 0.005
+  },
+  "other_user_correct_password": {
+   "accepted": 30,
+   "requests": 600,
+   "rate": 0.05
+  },
+  "other_user_wrong_password": {
+   "accepted": 0,
+   "requests": 1200,
+   "rate": 0.0
+  },
+  "type_IIb": {
+   "accepted": 80,
+   "requests": 3600,
+   "rate": 0.0222
+  }
+ },
+ "both": {
+  "genuine": {
+   "accepted": 404,
+   "requests": 480,
+   "rate": 0.8417
+  },
+  "same_user_wrong_password": {
+   "accepted": 12,
+   "requests": 2400,
+   "rate": 0.005
+  },
+  "other_user_correct_password": {
+   "accepted": 30,
+   "requests": 480,
+   "rate": 0.0625
+  },
+  "other_user_wrong_password": {
+   "accepted": 0,
+   "requests": 2400,
+   "rate": 0.0
+  },
+  "type_IIb": {
+   "accepted": 154,
+   "requests": 7200,
+   "rate": 0.0214
+  }
+ },
+ "single_genuine_per_password": {
+  "A7K3": {
+   "accepted": 38,
+   "requests": 40,
+   "rate": 0.95
+  },
+  "C3N9X4": {
+   "accepted": 36,
+   "requests": 40,
+   "rate": 0.9
+  },
+  "F8J2W7": {
+   "accepted": 38,
+   "requests": 40,
+   "rate": 0.95
+  },
+  "M2H9": {
+   "accepted": 40,
+   "requests": 40,
+   "rate": 1.0
+  },
+  "R4T5": {
+   "accepted": 18,
+   "requests": 40,
+   "rate": 0.45
+  },
+  "U6E2Y8": {
+   "accepted": 32,
+   "requests": 40,
+   "rate": 0.8
+  }
+ },
+ "tau_pwd_range": [
+  0.5809873709082487,
+  0.8803925726700981
+ ],
+ "tau_b_range": [
+  0.7906976744186047,
+  0.9302325581395349
+ ],
+ "per_split": [
+  {
+   "calibration_passwords": [
+    "A7K3",
+    "C3N9X4",
+    "F8J2W7"
+   ],
+   "tau_pwd": 0.8116317680780142,
+   "tau_b": 0.8372093023255813,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 0.6667,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0056,
+   "both:genuine": 0.6667,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.0,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0056
+  },
+  {
+   "calibration_passwords": [
+    "A7K3",
+    "C3N9X4",
+    "M2H9"
+   ],
+   "tau_pwd": 0.8803925726700981,
+   "tau_b": 0.8372093023255813,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 0.4167,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0,
+   "both:genuine": 0.4167,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.0,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0
+  },
+  {
+   "calibration_passwords": [
+    "A7K3",
+    "C3N9X4",
+    "R4T5"
+   ],
+   "tau_pwd": 0.5809873709082487,
+   "tau_b": 0.7906976744186047,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 1.0,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0444,
+   "both:genuine": 1.0,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.0,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0472
+  },
+  {
+   "calibration_passwords": [
+    "A7K3",
+    "C3N9X4",
+    "U6E2Y8"
+   ],
+   "tau_pwd": 0.7342635108820963,
+   "tau_b": 0.8372093023255813,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 0.8333,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0111,
+   "both:genuine": 0.8333,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.0,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0111
+  },
+  {
+   "calibration_passwords": [
+    "A7K3",
+    "F8J2W7",
+    "M2H9"
+   ],
+   "tau_pwd": 0.8116317680780142,
+   "tau_b": 0.8953488372093024,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 0.5833,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0,
+   "both:genuine": 0.5833,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.0,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0
+  },
+  {
+   "calibration_passwords": [
+    "A7K3",
+    "F8J2W7",
+    "R4T5"
+   ],
+   "tau_pwd": 0.5809873709082487,
+   "tau_b": 0.7906976744186047,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 1.0,
+   "single:same_user_wrong_password": 0.0167,
+   "single:other_user_correct_password": 0.1,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.05,
+   "both:genuine": 1.0,
+   "both:same_user_wrong_password": 0.0167,
+   "both:other_user_correct_password": 0.0833,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0472
+  },
+  {
+   "calibration_passwords": [
+    "A7K3",
+    "F8J2W7",
+    "U6E2Y8"
+   ],
+   "tau_pwd": 0.7342635108820963,
+   "tau_b": 0.8953488372093024,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 0.75,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0,
+   "both:genuine": 0.75,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.0,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0
+  },
+  {
+   "calibration_passwords": [
+    "A7K3",
+    "M2H9",
+    "R4T5"
+   ],
+   "tau_pwd": 0.5809873709082487,
+   "tau_b": 0.7906976744186047,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 1.0,
+   "single:same_user_wrong_password": 0.0167,
+   "single:other_user_correct_password": 0.1,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0333,
+   "both:genuine": 1.0,
+   "both:same_user_wrong_password": 0.0167,
+   "both:other_user_correct_password": 0.0833,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0306
+  },
+  {
+   "calibration_passwords": [
+    "A7K3",
+    "M2H9",
+    "U6E2Y8"
+   ],
+   "tau_pwd": 0.7342635108820963,
+   "tau_b": 0.8953488372093024,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 0.75,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0,
+   "both:genuine": 0.75,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.0,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0
+  },
+  {
+   "calibration_passwords": [
+    "A7K3",
+    "R4T5",
+    "U6E2Y8"
+   ],
+   "tau_pwd": 0.5809873709082487,
+   "tau_b": 0.7906976744186047,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 1.0,
+   "single:same_user_wrong_password": 0.0167,
+   "single:other_user_correct_password": 0.1,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0556,
+   "both:genuine": 1.0,
+   "both:same_user_wrong_password": 0.0167,
+   "both:other_user_correct_password": 0.0833,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.05
+  },
+  {
+   "calibration_passwords": [
+    "C3N9X4",
+    "F8J2W7",
+    "M2H9"
+   ],
+   "tau_pwd": 0.8116317680780142,
+   "tau_b": 0.8372093023255813,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 0.6667,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0056,
+   "both:genuine": 0.6667,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.0,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0056
+  },
+  {
+   "calibration_passwords": [
+    "C3N9X4",
+    "F8J2W7",
+    "R4T5"
+   ],
+   "tau_pwd": 0.5809873709082487,
+   "tau_b": 0.7906976744186047,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 1.0,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0667,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0389,
+   "both:genuine": 1.0,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.125,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0417
+  },
+  {
+   "calibration_passwords": [
+    "C3N9X4",
+    "F8J2W7",
+    "U6E2Y8"
+   ],
+   "tau_pwd": 0.7342635108820963,
+   "tau_b": 0.8372093023255813,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 0.8333,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0111,
+   "both:genuine": 0.8333,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.0,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0111
+  },
+  {
+   "calibration_passwords": [
+    "C3N9X4",
+    "M2H9",
+    "R4T5"
+   ],
+   "tau_pwd": 0.5809873709082487,
+   "tau_b": 0.7906976744186047,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 1.0,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0667,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0222,
+   "both:genuine": 1.0,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.125,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.025
+  },
+  {
+   "calibration_passwords": [
+    "C3N9X4",
+    "M2H9",
+    "U6E2Y8"
+   ],
+   "tau_pwd": 0.7342635108820963,
+   "tau_b": 0.8372093023255813,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 0.8333,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0111,
+   "both:genuine": 0.8333,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.0,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0111
+  },
+  {
+   "calibration_passwords": [
+    "C3N9X4",
+    "R4T5",
+    "U6E2Y8"
+   ],
+   "tau_pwd": 0.5809873709082487,
+   "tau_b": 0.7906976744186047,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 1.0,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0667,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0444,
+   "both:genuine": 1.0,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.125,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0444
+  },
+  {
+   "calibration_passwords": [
+    "F8J2W7",
+    "M2H9",
+    "R4T5"
+   ],
+   "tau_pwd": 0.5809873709082487,
+   "tau_b": 0.7906976744186047,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 1.0,
+   "single:same_user_wrong_password": 0.0167,
+   "single:other_user_correct_password": 0.1667,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0278,
+   "both:genuine": 1.0,
+   "both:same_user_wrong_password": 0.0167,
+   "both:other_user_correct_password": 0.2083,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.025
+  },
+  {
+   "calibration_passwords": [
+    "F8J2W7",
+    "M2H9",
+    "U6E2Y8"
+   ],
+   "tau_pwd": 0.7342635108820963,
+   "tau_b": 0.9302325581395349,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 0.5,
+   "single:same_user_wrong_password": 0.0,
+   "single:other_user_correct_password": 0.0,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0,
+   "both:genuine": 0.5,
+   "both:same_user_wrong_password": 0.0,
+   "both:other_user_correct_password": 0.0,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0
+  },
+  {
+   "calibration_passwords": [
+    "F8J2W7",
+    "R4T5",
+    "U6E2Y8"
+   ],
+   "tau_pwd": 0.5809873709082487,
+   "tau_b": 0.7906976744186047,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 1.0,
+   "single:same_user_wrong_password": 0.0167,
+   "single:other_user_correct_password": 0.1667,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.05,
+   "both:genuine": 1.0,
+   "both:same_user_wrong_password": 0.0167,
+   "both:other_user_correct_password": 0.2083,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0444
+  },
+  {
+   "calibration_passwords": [
+    "M2H9",
+    "R4T5",
+    "U6E2Y8"
+   ],
+   "tau_pwd": 0.5809873709082487,
+   "tau_b": 0.7906976744186047,
+   "w_c": 0.5,
+   "tau_f": null,
+   "single:genuine": 1.0,
+   "single:same_user_wrong_password": 0.0167,
+   "single:other_user_correct_password": 0.1667,
+   "single:other_user_wrong_password": 0.0,
+   "single:type_IIb": 0.0333,
+   "both:genuine": 1.0,
+   "both:same_user_wrong_password": 0.0167,
+   "both:other_user_correct_password": 0.2083,
+   "both:other_user_wrong_password": 0.0,
+   "both:type_IIb": 0.0278
+  }
+ ]
+}

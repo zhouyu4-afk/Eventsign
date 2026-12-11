@@ -1,0 +1,250 @@
+{
+ "source": "dual-camera RGB trajectories (x,y,t), copied unchanged",
+ "passwords": [
+  "F8J2W7",
+  "M2H9",
+  "R4T5"
+ ],
+ "files": [
+  {
+   "file": "data/user1/F8J2W7/s1.csv",
+   "user": "user1",
+   "password": "F8J2W7",
+   "session": 1,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/F8J2W7/trial_01_hand_20261107_162935_360.csv",
+   "sha256": "548d23a2eaeda992e21f9a4dc02966c2168acf72d714b9cee472e3f43baa5873"
+  },
+  {
+   "file": "data/user1/F8J2W7/s2.csv",
+   "user": "user1",
+   "password": "F8J2W7",
+   "session": 2,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/F8J2W7/trial_02_hand_20261107_162951_983.csv",
+   "sha256": "eef905645ac1ca882446c2f46c9f9286eac3e694a6a0814a602e82f2b1eb4d54"
+  },
+  {
+   "file": "data/user1/F8J2W7/s3.csv",
+   "user": "user1",
+   "password": "F8J2W7",
+   "session": 3,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/F8J2W7/trial_03_hand_20261107_163010_770.csv",
+   "sha256": "866f06d5f5f8112d6a473d90060803e71bd7f615d42778f111e60d9cd79d1519"
+  },
+  {
+   "file": "data/user1/F8J2W7/s4.csv",
+   "user": "user1",
+   "password": "F8J2W7",
+   "session": 4,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/F8J2W7/trial_04_hand_20261107_163027_844.csv",
+   "sha256": "c871eb374009fdaed8a1916aeb52452f1af5f7bd710d8780875d14730c0698de"
+  },
+  {
+   "file": "data/user1/F8J2W7/s5.csv",
+   "user": "user1",
+   "password": "F8J2W7",
+   "session": 5,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/F8J2W7/trial_05_hand_20261107_163046_554.csv",
+   "sha256": "9defad43a421298f0c01bc1b16f6004d47255fdf26e3084afc7fcea09afb450f"
+  },
+  {
+   "file": "data/user1/M2H9/s1.csv",
+   "user": "user1",
+   "password": "M2H9",
+   "session": 1,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/M2H9/trial_01_hand_20261107_162548_034.csv",
+   "sha256": "f38fc606791e0578974b9695f650a2d18a6f3b824e4e0ea590db1864588a870c"
+  },
+  {
+   "file": "data/user1/M2H9/s2.csv",
+   "user": "user1",
+   "password": "M2H9",
+   "session": 2,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/M2H9/trial_02_hand_20261107_162613_834.csv",
+   "sha256": "cd0c06881e210ea2c486a933041f39bb4ec8b74551115eb3d11f4d3071371b19"
+  },
+  {
+   "file": "data/user1/M2H9/s3.csv",
+   "user": "user1",
+   "password": "M2H9",
+   "session": 3,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/M2H9/trial_03_hand_20261107_162626_844.csv",
+   "sha256": "efa8af7d7b7067756a428fdd1a70039e77124534670f56006b484ec1ef57b4bb"
+  },
+  {
+   "file": "data/user1/M2H9/s4.csv",
+   "user": "user1",
+   "password": "M2H9",
+   "session": 4,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/M2H9/trial_04_hand_20261107_162640_888.csv",
+   "sha256": "295cb94c572af880721246193e14064f59e5157030daabf5e3e53f9a50242cdc"
+  },
+  {
+   "file": "data/user1/M2H9/s5.csv",
+   "user": "user1",
+   "password": "M2H9",
+   "session": 5,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/M2H9/trial_05_hand_20261107_162653_362.csv",
+   "sha256": "bfea72de9560dd2bb06fec4756e904e197573f2331a3fb4218229dc7ae455309"
+  },
+  {
+   "file": "data/user1/R4T5/s1.csv",
+   "user": "user1",
+   "password": "R4T5",
+   "session": 1,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/R4T5/trial_01_hand_20261107_162733_014.csv",
+   "sha256": "5bf94ff76bc1f6ed69492659c851722f76bdae0dc583264e58dd71f538fdc0c3"
+  },
+  {
+   "file": "data/user1/R4T5/s2.csv",
+   "user": "user1",
+   "password": "R4T5",
+   "session": 2,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/R4T5/trial_02_hand_20261107_162743_508.csv",
+   "sha256": "a38241624aa804cee5359673cda3d263194ade5132ea711d2087f24cf943c1ec"
+  },
+  {
+   "file": "data/user1/R4T5/s3.csv",
+   "user": "user1",
+   "password": "R4T5",
+   "session": 3,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/R4T5/trial_03_hand_20261107_162756_370.csv",
+   "sha256": "8d5bddab62eea8857edb69664f4b359f3255a8d390d64ef325cdbc4c1604fca8"
+  },
+  {
+   "file": "data/user1/R4T5/s4.csv",
+   "user": "user1",
+   "password": "R4T5",
+   "session": 4,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/R4T5/trial_04_hand_20261107_162809_234.csv",
+   "sha256": "9352377978ca6383a106372adc496e93deccf6a06e20fdfd82ca9e4ca87e8925"
+  },
+  {
+   "file": "data/user1/R4T5/s5.csv",
+   "user": "user1",
+   "password": "R4T5",
+   "session": 5,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user1/R4T5/trial_05_hand_20261107_162822_570.csv",
+   "sha256": "d141c290ede53df600044d0d6d1e22ff074487db4bc154fcc166885509609fc3"
+  },
+  {
+   "file": "data/user2/F8J2W7/s1.csv",
+   "user": "user2",
+   "password": "F8J2W7",
+   "session": 1,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/F8J2W7/trial_01_hand_20261110_170640_703.csv",
+   "sha256": "b0a3bcc37cf0b68fa5e7172bd572567820fa43330a8c76419e518ca6a8c0753a"
+  },
+  {
+   "file": "data/user2/F8J2W7/s2.csv",
+   "user": "user2",
+   "password": "F8J2W7",
+   "session": 2,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/F8J2W7/trial_02_hand_20261110_170713_702.csv",
+   "sha256": "7e91b5d39a4a3f1f1d0ed4894794cffc0527ba8cdb018cc37c13edb76891a697"
+  },
+  {
+   "file": "data/user2/F8J2W7/s3.csv",
+   "user": "user2",
+   "password": "F8J2W7",
+   "session": 3,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/F8J2W7/trial_03_hand_20261110_170811_167.csv",
+   "sha256": "8315650e1e395bbb283f4883ca9b0747b00f5e93b4559900a5662bf5f7d2c0af"
+  },
+  {
+   "file": "data/user2/F8J2W7/s4.csv",
+   "user": "user2",
+   "password": "F8J2W7",
+   "session": 4,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/F8J2W7/trial_04_hand_20261110_171005_702.csv",
+   "sha256": "49e6b6bb7cd51653b6a061ba06d2bd705d9b7720bc174a750438ad3217edc14a"
+  },
+  {
+   "file": "data/user2/F8J2W7/s5.csv",
+   "user": "user2",
+   "password": "F8J2W7",
+   "session": 5,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/F8J2W7/trial_05_hand_20261110_171032_778.csv",
+   "sha256": "ab2f7fb1c84270a2e753c3002c775c9391c2b379547b8121d3cac8186bafdc71"
+  },
+  {
+   "file": "data/user2/M2H9/s1.csv",
+   "user": "user2",
+   "password": "M2H9",
+   "session": 1,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/M2H9/trial_01_hand_20261110_163631_777.csv",
+   "sha256": "c0278ffb23587f8d14517878e78bc60f34152977837f7864f7405a381333513c"
+  },
+  {
+   "file": "data/user2/M2H9/s2.csv",
+   "user": "user2",
+   "password": "M2H9",
+   "session": 2,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/M2H9/trial_02_hand_20261110_163659_596.csv",
+   "sha256": "1614fd466fcf3db6ebb3d9193281f8a1a6b9698fd20bad895f7bcdf067a2e329"
+  },
+  {
+   "file": "data/user2/M2H9/s3.csv",
+   "user": "user2",
+   "password": "M2H9",
+   "session": 3,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/M2H9/trial_03_hand_20261110_163730_497.csv",
+   "sha256": "104fcbbcc2022e42e9794e00ad78b5ac5a516c563e95d5c0101003701b010bcd"
+  },
+  {
+   "file": "data/user2/M2H9/s4.csv",
+   "user": "user2",
+   "password": "M2H9",
+   "session": 4,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/M2H9/trial_04_hand_20261110_163804_129.csv",
+   "sha256": "287fd487a0358d9b04c92cf490af41cda3217e76e9489ed7aabff8da75395d4b"
+  },
+  {
+   "file": "data/user2/M2H9/s5.csv",
+   "user": "user2",
+   "password": "M2H9",
+   "session": 5,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/M2H9/trial_05_hand_20261110_163833_396.csv",
+   "sha256": "1ee9024b4166271125ed391a0aa9adb0dc94b506176084bdee7d6d72abd77a24"
+  },
+  {
+   "file": "data/user2/R4T5/s1.csv",
+   "user": "user2",
+   "password": "R4T5",
+   "session": 1,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/R4T5/trial_01_hand_20261110_164508_000.csv",
+   "sha256": "de626fbbf23615e8df59243cb185b954a2ecd047e678bfa03b44ee93f9a9e112"
+  },
+  {
+   "file": "data/user2/R4T5/s2.csv",
+   "user": "user2",
+   "password": "R4T5",
+   "session": 2,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/R4T5/trial_02_hand_20261110_164536_466.csv",
+   "sha256": "2e3da96fdb5dcb14c3672b21a111e675ac965f1bc34dbecf078b4f78b5c6d0a9"
+  },
+  {
+   "file": "data/user2/R4T5/s3.csv",
+   "user": "user2",
+   "password": "R4T5",
+   "session": 3,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/R4T5/trial_03_hand_20261110_164604_266.csv",
+   "sha256": "edbebae8d17a4fa792f9b72221fdc4fa762b8c1df710531d5809ea7689699ef3"
+  },
+  {
+   "file": "data/user2/R4T5/s4.csv",
+   "user": "user2",
+   "password": "R4T5",
+   "session": 4,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/R4T5/trial_04_hand_20261110_164632_466.csv",
+   "sha256": "ff104fc42da516691f623ee669996ae4431a6f225a5fdd7d4fef30eb2654800b"
+  },
+  {
+   "file": "data/user2/R4T5/s5.csv",
+   "user": "user2",
+   "password": "R4T5",
+   "session": 5,
+   "source": "/scr/zhouyu/EVK4/models/comparison/password_multiuser_20261110/dataset_rgb/trajectories/user2/R4T5/trial_05_hand_20261110_164704_661.csv",
+   "sha256": "5accc98f361a117cd4365821d641d384c1b98989e94c2c06461f614a013296b3"
+  }
+ ]
+}
