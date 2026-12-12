@@ -1,4 +1,4 @@
-# EventSign – trajectory input
+# EventSign
 
 Enroll and verify users from air-writing trajectories. Each trajectory goes straight into the EventSign password and behavior models; no event processing or tracking is done. The fused decision is ACCEPT or REJECT.
 
