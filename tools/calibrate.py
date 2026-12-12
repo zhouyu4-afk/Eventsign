@@ -1,7 +1,9 @@
 """Sec. 8.1 calibration of the global thresholds on the RGB trajectories, then a fixed-threshold
 evaluation and a 20-split cross-fit.
 
-Roles (dual-camera RGB trajectories, 6 passwords x 5 sessions per user, read from SOURCE_RECORDS)
+Roles (dual-camera RGB trajectories, 6 passwords x 5 sessions per user, read from SOURCE_RECORDS;
+Type-IIb proxies from AIR25; both default to ../event_sign_sandbox/..., override with $EVENTSIGN_RECORDS
+and $EVENTSIGN_AIR25)
   free users        user1, user2: may enroll (sessions 1-3) and verify (sessions 4-5) on their own
                     choice; tools/build_data.py copies their demo passwords into data/.
   background cohort user3, user4 (all 5 sessions): pre-enrolled negatives only, session i in
@@ -36,6 +38,7 @@ import argparse
 import itertools
 import json
 import math
+import os
 import sys
 import time
 from collections import defaultdict
@@ -56,7 +59,7 @@ from build_cohort import COHORT_USERS, SOURCE_RECORDS                # noqa: E40
 FREE_USERS = ("user1", "user2")
 ALL_PASSWORDS = ("A7K3", "C3N9X4", "F8J2W7", "M2H9", "R4T5", "U6E2Y8")
 ENROLL_TRIALS, QUERY_TRIALS = (0, 1, 2), (3, 4)
-AIR25 = Path("/scr/zhouyu/EVK4/event_sign_sandbox/synthetic_transition_full_20261115/air25")
+AIR25 = Path(os.environ.get("EVENTSIGN_AIR25", ROOT.parent / "event_sign_sandbox/synthetic_transition_full_20261115/air25"))
 FLOOR_QUANTILE = 0.01
 ALPHA = 0.05
 W_GRID = [round(0.1 * i, 1) for i in range(11)]

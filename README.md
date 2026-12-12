@@ -8,8 +8,34 @@ Users decide for themselves whether to enroll: one user, several, or none per pa
 
 - Python 3.11 with the packages in `requirements.txt` (torch, numpy, scikit-learn).
 - `gcc`, used once to compile `eventsign/csrc/dtw.c` on first run.
-- `eventsign.sh` uses `/scr/zhouyu/EVK4/event_sign_sandbox/ec_tracking_campaign/.venv/bin/python` by default. Set `PYTHON=/path/to/python` to use another interpreter.
+- `eventsign.sh` uses `.venv/bin/python` in this folder if it exists, otherwise `python3`. Set `PYTHON=/path/to/python` to use another interpreter.
 - A GPU is optional. Select one with `CUDA_VISIBLE_DEVICES`; without one, the CPU is used.
+
+## Docker
+
+The image contains Python, the pinned packages and the compiled DTW library. The host needs only Docker, and you must have permission to run it.
+
+Build the image once, from this folder:
+
+```bash
+docker build -t eventsign .                                       # CPU
+docker build -t eventsign:gpu --build-arg TORCH_VARIANT=cu128 .   # NVIDIA GPU
+```
+
+`docker-run.sh` takes the same arguments as `eventsign.sh`:
+
+```bash
+./docker-run.sh demo > reports/demo.log
+./docker-run.sh enroll --user alice --password F8J2W7 a1.csv a2.csv a3.csv
+./docker-run.sh verify --user alice q.csv
+IMAGE=eventsign:gpu GPUS=all ./docker-run.sh demo                 # GPU image
+```
+
+- The current directory is mounted read-only. Input files must be inside it, given by relative paths.
+- Profiles go to `profiles/` in this folder, the same directory `eventsign.sh` uses, and are owned by you. To use another directory, set `EVENTSIGN_PROFILES=DIR` instead of passing `--profiles`. The output shows profile paths as the container sees them (`/app/profiles/...`).
+- The GPU image needs the NVIDIA Container Toolkit on the host.
+- On CPU the demo gives the same decisions and printed scores as on GPU. It took under 2 minutes on a 384-core server; expect longer on fewer cores.
+- Without the wrapper: `docker run --rm eventsign demo`; `docker run --rm eventsign help` lists the commands.
 
 ## Enroll
 
@@ -116,5 +142,5 @@ It ends with a summary table. `demo_profiles/` is rebuilt on every run.
 
 ```
 data/<user>/<password>/s1.csv … s5.csv   user1, user2  (F8J2W7, M2H9, R4T5)
-data/manifest.json                       source path and SHA-256 of every file
+data/manifest.json                       source file name and SHA-256 of every file
 ```

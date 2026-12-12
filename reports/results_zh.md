@@ -4,7 +4,7 @@
 
 - **输入**：已经重建好的书写轨迹（x, y, t），不做事件预处理、手部检测跟踪或轨迹平滑。
 - **流程**：轨迹直接进入密码内容模型（§6.2）和书写行为模型（§6.3），再经带下限的双因子融合（§6.4），输出 ACCEPT / REJECT。
-- **配套的 RAW 事件数据版本**：`/scr/zhouyu/EVK4/eventsign_minimal`。
+- **配套的 RAW 事件数据版本**：`../eventsign_minimal`。
 
 ## 角色
 
@@ -43,7 +43,7 @@ weights/
   calibration.json        全局阈值（tools/calibrate.py 生成）
 data/
   <user>/<密码>/s1-s5.csv user1、user2
-  manifest.json           每个文件的来源路径和 SHA-256
+  manifest.json           每个文件的来源文件名和 SHA-256
 tools/
   build_data.py           复制 user1、user2 的演示轨迹到 data/（校验 SHA-256）
   build_cohort.py         由 user3、user4 的源轨迹生成 weights/cohort.npz（校验 SHA-256）
@@ -188,7 +188,8 @@ R4T5 在样本外只有 45%：user2 的 R4T5 第 5 次密码分数只有 0.581�
 ## 复现
 
 ```bash
-P=/scr/zhouyu/EVK4/event_sign_sandbox/ec_tracking_campaign/.venv/bin/python
+P=${PYTHON:-python3}                          # 与 eventsign.sh 相同的解释器
+# 源数据默认在 ../event_sign_sandbox/ 下，可用 EVENTSIGN_RECORDS、EVENTSIGN_AIR25 覆盖
 $P tools/build_data.py                         # data/（user1、user2；默认 F8J2W7,M2H9,R4T5）
 $P tools/build_cohort.py                       # weights/cohort.npz（user3、user4；同样 3 个密码）
 $P tools/calibrate.py                          # weights/calibration.json + reports/evaluation_cal-all.json

@@ -19,11 +19,11 @@
 # Passwords: those in data/user1 (tools/build_data.py; default F8J2W7 M2H9 R4T5).
 # Note: thresholds were calibrated on all six passwords of user1 / user2, these three included.
 set -uo pipefail
-HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DATA="$HERE/data"
+cd "$(dirname "${BASH_SOURCE[0]}")"   # all paths below are relative to this folder
+DATA=data
 read -ra PASSWORDS <<< "$(ls "$DATA/user1" | tr '\n' ' ')"
 (( ${#PASSWORDS[@]} == 3 )) || { echo "data/user1 must hold exactly three passwords" >&2; exit 2; }
-ROOT_PROFILES="$HERE/demo_profiles"
+ROOT_PROFILES=demo_profiles
 rm -rf "$ROOT_PROFILES"
 declare -a SUMMARY        # "<scenario> <account> <category> <expected> <got>"
 
@@ -32,14 +32,14 @@ other() { [[ $1 == user1 ]] && echo user2 || echo user1; }
 
 enroll() {   # enroll <scenario> <user> <n>
   local pw=${PASSWORDS[$(($3 - 1))]}
-  "$HERE/eventsign.sh" --profiles "$ROOT_PROFILES/$1" enroll --user "$2-pw$3" --password "$pw" \
+  ./eventsign.sh --profiles "$ROOT_PROFILES/$1" enroll --user "$2-pw$3" --password "$pw" \
     "$(traj "$2" "$pw" 1)" "$(traj "$2" "$pw" 2)" "$(traj "$2" "$pw" 3)" | sed 's/^/    /'
 }
 
 verify() {   # verify <scenario> <account> <category> <expected> <full|brief> <labels "|"-separated> <input>...
   local scenario=$1 account=$2 category=$3 expected=$4 style=$5 labels=$6; shift 6
   local flag=--brief; [[ $style == full ]] && flag=""
-  local out; out="$("$HERE/eventsign.sh" --profiles "$ROOT_PROFILES/$scenario" verify $flag --user "$account" "$@" 2>&1)"
+  local out; out="$(./eventsign.sh --profiles "$ROOT_PROFILES/$scenario" verify $flag --user "$account" "$@" 2>&1)"
   IFS='|' read -ra L <<< "$labels"
   local i=0 line got
   while IFS= read -r line; do

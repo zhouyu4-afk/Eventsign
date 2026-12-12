@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from pathlib import Path
@@ -26,7 +27,7 @@ from eventsign import config as C                                     # noqa: E4
 from eventsign.account import cohort_slot, password_digest            # noqa: E402
 from eventsign.trajectory import behavior_features, load              # noqa: E402
 
-SOURCE_RECORDS = Path("/scr/zhouyu/EVK4/event_sign_sandbox/air25_new_attack_20261114/replay/execution/records.json")
+SOURCE_RECORDS = Path(os.environ.get("EVENTSIGN_RECORDS", ROOT.parent / "event_sign_sandbox/air25_new_attack_20261114/replay/execution/records.json"))
 COHORT_USERS = ("user3", "user4")
 
 
@@ -63,7 +64,7 @@ def main():
                 data="dual-camera RGB trajectories (behavior feature sequences only)", passwords=summary,
                 sources=sources, created=time.strftime("%Y-%m-%dT%H:%M:%S"))
     np.savez(C.COHORT, meta=np.array(json.dumps(meta)), **arrays)
-    print(f"{len(sources)} cohort trajectories ({', '.join(COHORT_USERS)}; {len(passwords)} passwords) -> {C.COHORT}")
+    print(f"{len(sources)} cohort trajectories ({', '.join(COHORT_USERS)}; {len(passwords)} passwords) -> {C.COHORT.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

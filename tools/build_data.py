@@ -1,10 +1,11 @@
 """Copy the demo users' trajectories into data/ (plain CSV copies, so the folder is self-contained).
 
   data/<user>/<PW>/s1.csv .. s5.csv   user1, user2: either may enroll (s1-s3) and verify (s4-s5)
-  data/manifest.json                  source file and SHA-256 of every copy
+  data/manifest.json                  source file name and SHA-256 of every copy
 
 Sources: the dual-camera RGB trajectories (x,y,t; pixel coordinates, time in microseconds)
-listed in SOURCE_RECORDS. Files are copied unchanged. user3 and user4 are the background cohort
+listed in SOURCE_RECORDS (default ../event_sign_sandbox/..., override with $EVENTSIGN_RECORDS).
+Files are copied unchanged. user3 and user4 are the background cohort
 (tools/build_cohort.py); their trajectories are not copied.
 
   python tools/build_data.py [--passwords F8J2W7,M2H9,R4T5]
@@ -14,11 +15,12 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE_RECORDS = Path("/scr/zhouyu/EVK4/event_sign_sandbox/air25_new_attack_20261114/replay/execution/records.json")
+SOURCE_RECORDS = Path(os.environ.get("EVENTSIGN_RECORDS", ROOT.parent / "event_sign_sandbox/air25_new_attack_20261114/replay/execution/records.json"))
 USERS = ("user1", "user2")
 
 
@@ -42,9 +44,9 @@ def main():
         digest = hashlib.sha256(dest.read_bytes()).hexdigest()
         assert digest == r["source_sha256"], f"{r['source_csv']} changed since it was recorded"
         manifest["files"].append(dict(file=str(dest.relative_to(ROOT)), user=user, password=r["password"],
-                                      session=int(r["trial"]), source=r["source_csv"], sha256=digest))
+                                      session=int(r["trial"]), source=Path(r["source_csv"]).name, sha256=digest))
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1))
-    print(f"{len(manifest['files'])} trajectories -> {out}")
+    print(f"{len(manifest['files'])} trajectories -> {out.relative_to(ROOT)}")
 
 
 if __name__ == "__main__":

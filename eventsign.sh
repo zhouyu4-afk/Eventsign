@@ -7,14 +7,15 @@
 # Trajectories: .csv with header x,y,t (any units), .npy (N,3) or .npz (key `trajectory`).
 # They go straight into the password and behavior models; no front-end processing.
 # Global option before the mode:  --profiles DIR  (default: ./profiles)
-# Environment: PYTHON (interpreter), CUDA_VISIBLE_DEVICES (GPU choice; CPU works too).
+# Environment: PYTHON (interpreter; default .venv/bin/python in this folder if present, else
+# python3), CUDA_VISIBLE_DEVICES (GPU choice; CPU works too).
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-DEFAULT_PY=/scr/zhouyu/EVK4/event_sign_sandbox/ec_tracking_campaign/.venv/bin/python
 if [[ -z "${PYTHON:-}" ]]; then
-  if [[ -x "$DEFAULT_PY" ]]; then PYTHON="$DEFAULT_PY"; else PYTHON=python3; fi
+  if [[ -x "$HERE/.venv/bin/python" ]]; then PYTHON="$HERE/.venv/bin/python"; else PYTHON=python3; fi
 fi
-usage() { sed -n '2,10p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
+export PYTHONDONTWRITEBYTECODE=1
+usage() { sed -n '2,11p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 mode=""
 for a in "$@"; do case "$a" in enroll|verify) mode="$a"; break;; esac; done
 if [[ -z "$mode" ]]; then usage; exit 2; fi
